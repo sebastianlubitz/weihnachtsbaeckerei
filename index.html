@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knoblichs Weihnachtsbäckerei</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+/* VOICE: Schwesterseite der Hausbar – ruhig, festlich, nicht kitschig
+   IDEA: Rezeptkarten aus Omas Blechdose, daneben der Einkaufszettel
+   PICTURE: jede Sorte als kleine gezeichnete Plätzchen-Silhouette
+   COLOUR+TYPE: Papier, Tannengrün, Johannisbeerrot; Bodoni + Jost wie die Hausbar
+   LAYOUT: Kopf, Reiter (Plätzchen / Einkaufsliste), Kartenraster bzw. ein Zettel */
+:root{color-scheme:light dark;
+--bg:light-dark(#F4F1EA,#0E1311);--surface:light-dark(#FCFAF5,#151B18);--ink:light-dark(#16201B,#ECE7DC);
+--muted:light-dark(#66675F,#9A988D);--line:light-dark(#D9D3C4,#2C332E);--chip:light-dark(#E9E4D8,#1D2420);
+--fir:light-dark(#1F4D3A,#7FB89A);--fir-soft:light-dark(#DCE8E0,#1A2A22);--berry:light-dark(#A3283A,#E58A93);--berry-soft:light-dark(#F3DCDD,#33191D);
+--dough:light-dark(#D9AE6B,#C9A060);--dough-d:light-dark(#B5853F,#9C7638);--choc:light-dark(#5A3A26,#7A5440);
+--fd:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;--fb:"Jost",Futura,"Avenir Next",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);font-weight:500;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--fir);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(16px,4vw)}
+.num{font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{text-align:center;padding-block:40px 20px}
+header.top h1{font-size:clamp(2rem,6.5vw,3.2rem);line-height:1.05;letter-spacing:.12em;text-transform:uppercase}
+header.top .orn{display:flex;align-items:center;gap:14px;color:var(--berry);width:min(100%,420px);margin:12px auto}
+header.top .orn::before,header.top .orn::after{content:"";flex:1;height:1px;background:currentColor;opacity:.6}
+header.top p{margin:0;color:var(--muted);font-size:.95rem}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line)}
+nav.tabs .wrap{display:flex;justify-content:center;gap:clamp(12px,5vw,40px)}
+nav.tabs a{padding:13px 6px 12px;text-decoration:none;color:var(--muted);font-size:.95rem;font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--berry)}
+nav.tabs .badge{display:inline-block;min-width:1.6em;margin-left:6px;padding:0 6px;border-radius:99px;background:var(--fir);color:var(--surface);font-size:.78rem;text-align:center}
+</style>
+<header class="top wrap">
+  <h1>Knoblichs Weihnachtsbäckerei</h1>
+  <div class="orn"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z" fill="currentColor"/></svg></div>
+  <p>Sorten auswählen, Menge festlegen – die Einkaufsliste rechnet mit.</p>
+</header>
+<nav class="tabs"><div class="wrap">
+  <a href="#plaetzchen" id="t-pl">Plätzchen</a>
+  <a href="#einkauf" id="t-ek">Einkaufsliste<span class="badge" id="badge">0</span></a>
+</div></nav>
+
+<style>
+main{padding-block:22px 64px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.bar p{margin:0;color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:9px 16px;min-height:44px;font-size:.92rem;font-weight:500}
+.btn.primary{background:var(--fir);border-color:var(--fir);color:var(--surface)}
+.btn:hover{border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-6px;border-radius:3px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:14px;transition:opacity .2s}
+.card.off{opacity:.55}
+.card.off .ings{display:none}
+.head{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center}
+.head svg{width:64px;height:64px;display:block}
+.head h3{font-size:1.45rem;line-height:1.1}
+.head .sub{color:var(--muted);font-size:.85rem;margin-top:4px}
+.ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}
+.sel{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-weight:500}
+.sel input{width:20px;height:20px;accent-color:var(--fir)}
+.step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.step button{width:44px;height:40px;border:0;background:transparent;font-size:1.2rem}
+.step button:disabled{opacity:.3;cursor:default}
+.step output{min-width:3.6em;text-align:center;font-weight:600}
+ul.ings{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+ul.ings li{display:grid;grid-template-columns:6.4rem 1fr;gap:12px;align-items:baseline;font-size:.95rem}
+ul.ings .amt{text-align:right;color:var(--fir);font-size:.88rem;font-weight:500}
+ul.ings .fix{color:var(--muted);font-size:.75rem;margin-left:6px}
+</style>
+<main class="wrap" id="v-pl">
+  <div class="bar">
+    <p id="sum"></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="reset">Zurücksetzen</button>
+      <a class="btn primary" href="#einkauf" style="text-decoration:none;display:inline-flex;align-items:center">Zur Einkaufsliste →</a>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<style>
+.paper{max-width:680px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:26px clamp(18px,4vw,36px) 28px;box-shadow:0 1px 0 var(--line),0 14px 30px -22px rgba(0,0,0,.35)}
+.paper h2{font-size:1.7rem;line-height:1.1}
+.paper .for{color:var(--muted);margin:6px 0 16px;font-size:.92rem}
+.grp{margin-top:18px}
+.grp h4{margin:0 0 6px;font:500 .8rem var(--fb);color:var(--berry);letter-spacing:.04em}
+.item{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.item input{width:20px;height:20px;accent-color:var(--fir);margin:0;align-self:center}
+.item .n{font-weight:500}
+.item .who{display:block;color:var(--muted);font-size:.8rem;line-height:1.35}
+.item .q{color:var(--fir);font-weight:600;text-align:right}
+.item.done .n,.item.done .q{text-decoration:line-through;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center}
+.tools .msg{color:var(--fir);font-size:.88rem}
+.empty{text-align:center;color:var(--muted);padding:30px 0}
+.note{color:var(--muted);font-size:.82rem;margin-top:16px}
+</style>
+<main class="wrap" id="v-ek" hidden>
+  <div class="paper">
+    <h2>Einkaufsliste</h2>
+    <p class="for" id="for"></p>
+    <div id="list"></div>
+    <div class="tools">
+      <button class="btn primary" id="copy">Liste kopieren</button>
+      <button class="btn" id="uncheck">Haken entfernen</button>
+      <label class="sel" style="font-weight:400;font-size:.92rem"><input type="checkbox" id="hide"> Abgehakte ausblenden</label>
+      <span class="msg" id="msg" role="status"></span>
+    </div>
+    <p class="note">Stück, Beutel, Gläser, Becher und Tafeln sind auf ganze Packungen aufgerundet. Gehackte Pistazien und Mandeln reichen laut Rezept für eine doppelte Portion Fruchtnussstangen, deshalb wächst die Menge dort nicht mit.</p>
+  </div>
+</main>
+
+<script>
+{
+const C={
+ basis:'Backzutaten',kuehl:'Kühlregal',nuss:'Nüsse, Früchte & Kokos',schoko:'Schokolade & Süßes',sonst:'Sonstiges'};
+// [Zutat, Menge bei 1x, Einheit, Gruppe, fix?]
+const R=[
+ {id:'jr',n:'Johannisbeerringe',d:2,ic:'ring',z:[['Mehl',400,'g','basis'],['Eier',2,'Stück','kuehl'],['Zucker',120,'g','basis'],['Vanillezucker',2,'Beutel','basis'],['Butter',250,'g','kuehl'],['Citroback',.5,'Stück','basis'],['Johannisbeergelee',1,'Glas','schoko']]},
+ {id:'km',n:'Kokosmakronen',d:2,ic:'mak',z:[['Eier',2,'Stück','kuehl'],['Zitronensaft',1,'TL','sonst'],['Zucker',75,'g','basis'],['Puderzucker',75,'g','basis'],['Vanillezucker',1,'Beutel','basis'],['Kokosraspeln',200,'g','nuss']]},
+ {id:'nb',n:'Nussberge',d:1,ic:'berg',z:[['Nussmischung',200,'g','nuss'],['Zucker',200,'g','basis'],['Milch',2,'EL','kuehl']]},
+ {id:'fn',n:'Fruchtnussstangen',d:2,ic:'stange',z:[['getrocknete Fruchtmischung',100,'g','nuss'],['Nussmischung',100,'g','nuss'],['Vollmilchschokolade',2,'Tafel','schoko'],['Eier',1,'Stück','kuehl'],['Backoblaten lang (12×20 cm)',4,'Stück','basis'],['Schokoglasur',1,'Becher','schoko'],['gehackte Pistazien',1,'Beutel','nuss',1],['gehackte Mandeln',1,'Beutel','nuss',1]]},
+ {id:'ms',n:'Kleine Mohnstrudel',d:2,ic:'strudel',z:[['Sonnenblumenöl',50,'ml','sonst'],['Butter',60,'g','kuehl'],['Mehl',250,'g','basis'],['Amarettini',50,'g','schoko'],['Citroback',1,'Stück','basis'],['backfertige Mohnmischung',250,'g','basis'],['Hagelzucker',30,'g','schoko']]},
+ {id:'sb',n:'Schokoschneebälle',d:2,ic:'ball',z:[['heller Biskuitboden',1,'Stück','basis'],['Amarettini',30,'g','schoko'],['Kakaopulver',2,'EL','basis'],['Amaretto',30,'ml','sonst'],['Milch',3,'EL','kuehl'],['Puderzucker',2,'EL','basis'],['Papierförmchen',25,'Stück','sonst']]},
+ {id:'vk',n:'Vanillekipferl',d:2,ic:'kipferl',z:[['Mehl',280,'g','basis'],['Zucker',70,'g','basis'],['Butter',210,'g','kuehl'],['gemahlene Mandeln',100,'g','nuss'],['Vanillezucker',1,'Beutel','basis']]}
+];
+const PK={'Stück':1,'Beutel':1,'Glas':1,'Becher':1,'Tafel':1};
+const PL={Glas:'Gläser',Tafel:'Tafeln'};
+const ic={
+ ring:'<circle cx="32" cy="34" r="24" fill="var(--dough-d)"/><circle cx="32" cy="31" r="24" fill="var(--dough)"/><circle cx="32" cy="31" r="9" fill="var(--berry)"/><circle cx="29" cy="28" r="3" fill="#fff" opacity=".35"/><circle cx="20" cy="20" r="1.4" fill="#fff" opacity=".8"/><circle cx="44" cy="22" r="1.4" fill="#fff" opacity=".8"/><circle cx="42" cy="44" r="1.4" fill="#fff" opacity=".8"/>',
+ mak:'<ellipse cx="32" cy="50" rx="24" ry="5" fill="var(--dough-d)"/><path d="M8 48c0-20 10-34 24-34s24 14 24 34z" fill="#EFE6D2"/><path d="M14 40l4-3M22 30l3-4M34 22l4-2M40 34l4-3M28 40l3-3M46 44l3-3" stroke="var(--dough-d)" stroke-width="2" stroke-linecap="round"/><path d="M6 48h52" stroke="var(--dough)" stroke-width="4" stroke-linecap="round"/>',
+ berg:'<ellipse cx="32" cy="52" rx="22" ry="5" fill="var(--dough-d)"/><path d="M10 50c2-16 10-30 22-34 12 4 20 18 22 34z" fill="var(--dough)"/><g fill="var(--choc)"><ellipse cx="24" cy="38" rx="4" ry="2.6"/><ellipse cx="36" cy="30" rx="4" ry="2.6"/><ellipse cx="40" cy="44" rx="4" ry="2.6"/><ellipse cx="29" cy="25" rx="3" ry="2"/></g>',
+ stange:'<rect x="6" y="24" width="52" height="20" rx="2" fill="#EFE6D2"/><rect x="6" y="20" width="52" height="16" rx="2" fill="var(--choc)"/><g fill="var(--fir)"><circle cx="16" cy="25" r="2"/><circle cx="34" cy="29" r="2"/><circle cx="48" cy="24" r="2"/></g><g fill="var(--dough)"><rect x="23" y="26" width="5" height="3" rx="1"/><rect x="41" y="29" width="5" height="3" rx="1"/></g>',
+ strudel:'<ellipse cx="32" cy="50" rx="24" ry="5" fill="var(--dough-d)"/><rect x="8" y="22" width="48" height="26" rx="13" fill="var(--dough)"/><path d="M14 35a10 10 0 1 0 0-.1M14 35a5 5 0 1 0 0-.1" fill="none" stroke="#3a3a42" stroke-width="2.4" transform="translate(6 0)"/><g fill="#fff"><circle cx="34" cy="26" r="1.5"/><circle cx="42" cy="28" r="1.5"/><circle cx="48" cy="25" r="1.5"/><circle cx="38" cy="24" r="1.2"/></g>',
+ ball:'<path d="M14 40h36l-4 16H18z" fill="#fff" stroke="var(--line)"/><path d="M18 40l2 16M26 40l1 16M38 40l-1 16M46 40l-2 16" stroke="var(--line)"/><circle cx="32" cy="30" r="16" fill="var(--choc)"/><circle cx="27" cy="25" r="5" fill="#fff" opacity=".18"/><g fill="#fff" opacity=".85"><circle cx="26" cy="20" r="1"/><circle cx="38" cy="22" r="1"/><circle cx="34" cy="36" r="1"/></g>',
+ kipferl:'<path d="M8 42c4-20 44-20 48 0-6-10-42-10-48 0z" fill="var(--dough-d)" transform="translate(0 3)"/><path d="M8 42c4-20 44-20 48 0-6-10-42-10-48 0z" fill="var(--dough)"/><g fill="#fff"><circle cx="18" cy="32" r="1.4"/><circle cx="26" cy="28" r="1.4"/><circle cx="34" cy="27" r="1.4"/><circle cx="42" cy="29" r="1.4"/><circle cx="48" cy="34" r="1.4"/><circle cx="30" cy="31" r="1"/><circle cx="38" cy="32" r="1"/></g>'
+};
+const KEY='knoblich-plaetzchen-v1';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const def=()=>{const s={m:{},chk:{},hide:false};R.forEach(r=>s.m[r.id]=r.d);return s};
+if(!st.m)st=def();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>{const w=Math.floor(n),f=+(n-w).toFixed(2);const fr=f===.5?'½':f===.25?'¼':f===.75?'¾':f?String(f).replace('.',','):'';return w?(fr?w+' '+fr:w.toLocaleString('de-DE')):fr||'0'};
+const unit=(u,q)=>q>1&&PL[u]?PL[u]:u;
+const mult=m=>m===.5?'½ ×':fmt(m)+' ×';
+const amt=(z,m)=>z[4]?Math.min(z[1],z[1]*Math.max(m,1)):z[1]*m;
+
+const grid=document.getElementById('grid');
+function cards(){
+ grid.innerHTML=R.map(r=>{const m=st.m[r.id]||0,on=m>0,show=on?m:r.d;
+  return `<article class="card${on?'':' off'}" data-id="${r.id}">
+  <div class="head"><svg viewBox="0 0 64 64" aria-hidden="true">${ic[r.ic]}</svg><div><h3>${esc(r.n)}</h3><div class="sub">${r.z.length} Zutaten · Rezept für ${fmt(r.d)} × geplant</div></div></div>
+  <div class="ctl"><label class="sel"><input type="checkbox" data-a="on" ${on?'checked':''}> Backen</label>
+  <div class="step" aria-label="Menge"><button data-a="minus" aria-label="weniger" ${on?'':'disabled'}>−</button><output class="num">${mult(show)}</output><button data-a="plus" aria-label="mehr">+</button></div></div>
+  <ul class="ings">${r.z.map(z=>{const q=amt(z,show);return `<li><span class="amt num">${fmt(q)} ${unit(z[2],q)}</span><span>${esc(z[0])}${z[4]&&show>1?'<span class="fix">reicht für 2×</span>':''}</span></li>`}).join('')}</ul></article>`}).join('');
+}
+grid.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const id=b.closest('.card').dataset.id,r=R.find(x=>x.id===id);let m=st.m[id]||0;
+ if(b.dataset.a==='on'){m=b.checked?r.d:0}
+ else if(b.dataset.a==='plus'){m=m===0?.5:m<1?1:Math.min(m+1,6)}
+ else if(b.dataset.a==='minus'){m=m<=.5?0:m<=1?.5:m-1}
+ st.m[id]=m;save();render()});
+
+function totals(){
+ const T={};
+ R.forEach(r=>{const m=st.m[r.id]||0;if(!m)return;r.z.forEach(z=>{const k=z[0];T[k]=T[k]||{n:k,g:z[3],u:{},who:[]};T[k].u[z[2]]=(T[k].u[z[2]]||0)+amt(z,m);if(!T[k].who.includes(r.n))T[k].who.push(r.n)})});
+ return Object.values(T).map(t=>{t.q=Object.entries(t.u).map(([u,q])=>{q=PK[u]?Math.ceil(q-1e-9):Math.round(q*100)/100;return fmt(q)+' '+unit(u,q)}).join(' + ');return t});
+}
+function list(){
+ const T=totals(),sel=R.filter(r=>st.m[r.id]>0);
+ document.getElementById('badge').textContent=T.length;
+ document.getElementById('sum').textContent=sel.length?`${sel.length} von ${R.length} Sorten ausgewählt · ${T.length} Zutaten auf der Liste`:'Noch keine Sorte ausgewählt';
+ document.getElementById('for').textContent=sel.length?'Für '+sel.map(r=>`${r.n} (${mult(st.m[r.id])})`).join(', '):'';
+ const L=document.getElementById('list');
+ if(!T.length){L.innerHTML='<p class="empty">Wähle unter „Plätzchen“ mindestens eine Sorte aus.</p>';return}
+ L.innerHTML=Object.keys(C).map(g=>{const it=T.filter(t=>t.g===g).sort((a,b)=>a.n.localeCompare(b.n,'de'));if(!it.length)return'';
+  const vis=it.filter(t=>!(st.hide&&st.chk[t.n]));if(!vis.length)return'';
+  return `<div class="grp"><h4>${C[g]}</h4>${vis.map(t=>`<label class="item${st.chk[t.n]?' done':''}"><input type="checkbox" data-k="${esc(t.n)}" ${st.chk[t.n]?'checked':''}><span><span class="n">${esc(t.n)}</span><span class="who">${esc(t.who.join(', '))}</span></span><span class="q num">${esc(t.q)}</span></label>`).join('')}</div>`}).join('');
+}
+document.getElementById('list').addEventListener('change',e=>{const k=e.target.dataset.k;if(k==null)return;st.chk[k]=e.target.checked;save();list()});
+document.getElementById('hide').addEventListener('change',e=>{st.hide=e.target.checked;save();list()});
+document.getElementById('uncheck').addEventListener('click',()=>{st.chk={};save();list()});
+document.getElementById('reset').addEventListener('click',()=>{st=def();save();render()});
+document.getElementById('copy').addEventListener('click',async()=>{const T=totals(),msg=document.getElementById('msg');
+ const txt='Einkaufsliste Plätzchen\n'+Object.keys(C).map(g=>{const it=T.filter(t=>t.g===g&&!st.chk[t.n]).sort((a,b)=>a.n.localeCompare(b.n,'de'));return it.length?'\n'+C[g]+'\n'+it.map(t=>`- ${t.q} ${t.n}`).join('\n'):''}).join('');
+ try{await navigator.clipboard.writeText(txt);msg.textContent='Kopiert – ohne bereits Abgehaktes.'}catch(e){msg.textContent='Kopieren nicht möglich.'}setTimeout(()=>msg.textContent='',2500)});
+
+function route(){const ek=location.hash==='#einkauf';document.getElementById('v-pl').hidden=ek;document.getElementById('v-ek').hidden=!ek;
+ document.getElementById('t-pl').toggleAttribute('aria-current',!ek);document.getElementById('t-ek').toggleAttribute('aria-current',ek);
+ document.getElementById('t-pl').setAttribute('aria-current',ek?'false':'page');document.getElementById('t-ek').setAttribute('aria-current',ek?'page':'false');}
+function render(){cards();list()}
+document.getElementById('hide').checked=!!st.hide;
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+route();render();
+}
+</script>
+</body>
+</html>
